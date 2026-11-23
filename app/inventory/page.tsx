@@ -1693,7 +1693,7 @@ export default function InventoryPage() {
           }}
         >
           <thead>
-            {/* Header Row 1: মেসার্স দেলোয়ার এন্ড ব্রাদার্স */}
+            {/* Header Row 1 */}
             <tr>
               <th 
                 colSpan={4} 

@@ -110,14 +110,14 @@ export const InvoiceMemo: React.FC<InvoiceMemoProps> = ({
     printElement('printable-memo-wrapper');
   };
 
-  const [shop] = useState(() => {
+  const [shopMeta] = useState(() => {
     const defaultShop = {
-      name: 'ব্রাদার্স এন্টারপ্রাইজ',
-      proprietor: 'প্রোঃ- মোঃ মিকাইল শেখ',
+      name: '',
+      proprietor: '',
       tagline: 'পাইকারী ও খুচরা বিক্রয় কেন্দ্র',
-      address: '৩১০, চৌধুরী নিউ সুপার মার্কেট, বঙ্গবন্ধু সড়ক, গোপালগঞ্জ',
-      phone: '০১৭১২-০১৪২২৫, ০১৭০১-২৯৫৩৩০',
-      email: 'delowarteraders@gmail.com',
+      address: '',
+      phone: '',
+      email: '',
       website: '',
       terms: 'বিঃ দ্রঃ— ১. বিক্রিত মালামাল সাইটে হস্তান্তরের পর ফেরত বা বদল করা হয় না। ২. সাইটে মালামাল গণন পূর্বক বুঝে নেওয়ার অনুরোধ করা যাচ্ছে।',
       software: 'Hasanah Tech Solution',
@@ -164,6 +164,15 @@ export const InvoiceMemo: React.FC<InvoiceMemoProps> = ({
     }
     return { ...defaultShop, ...customPromo };
   });
+
+  const shop = {
+    ...shopMeta,
+    name: propShopInfo?.name || shopName,
+    address: propShopInfo?.address ?? (globalSettings.address?.trim() || ''),
+    phone: propShopInfo?.phone ?? (globalSettings.phone?.trim() || ''),
+    email: propShopInfo?.email ?? (globalSettings.email?.trim() || ''),
+    terms: propShopInfo?.terms ?? (globalSettings.receipt_footer?.trim() || shopMeta.terms),
+  };
 
   // Format Date & Time
   const rawDate = invoice?.createdAt;

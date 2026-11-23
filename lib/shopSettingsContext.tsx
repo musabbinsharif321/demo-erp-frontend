@@ -9,7 +9,9 @@ export const DEFAULT_SHOP_NAME = 'ব্রাদার্স এন্টার
 
 const DEFAULT_SETTINGS: ShopSettingsData = {
   business_name: DEFAULT_SHOP_NAME,
-  phone: '০১৭১২-০১৪২২৫',
+  phone: '',
+  email: '',
+  address: '',
   currency: '৳',
 };
 

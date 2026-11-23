@@ -664,7 +664,7 @@ export const PartyLedgerPrintMemo: React.FC<PartyLedgerPrintMemoProps> = ({
   categoryFilter = 'all',
   txnTypeFilter = 'all'
 }) => {
-  const { shopName } = useShopSettings();
+  const { shopName, settings } = useShopSettings();
   const [promo] = React.useState(() => {
     const defaults = {
       softwareCompany: 'Hasanah Tech Solution',
@@ -723,31 +723,27 @@ export const PartyLedgerPrintMemo: React.FC<PartyLedgerPrintMemoProps> = ({
 
         {/* Banner Texts */}
         <div className="relative z-10 space-y-0.5">
-          <p className="text-[11px] font-bold text-slate-800 tracking-wider">
-            মোবাইলঃ ০১৭১২-০১৪২২৫, ০১৭২৭-৯৫২৫১৩
-          </p>
+          {settings.phone?.trim() && (
+            <p className="text-[11px] font-bold text-slate-800 tracking-wider">
+              মোবাইলঃ {toBnDigits(settings.phone.trim())}
+            </p>
+          )}
           <h1 className="text-2xl sm:text-3xl font-black text-[#154284] tracking-tight leading-tight">
             {shopName}
           </h1>
-          <p className="text-xs font-bold text-[#9e1c1c]">
-            প্রোঃ- মোঃ মিকাঈল শেখ
-          </p>
-          <div className="pt-0.5">
-            <span className="inline-block bg-[#325288] text-white px-4 py-0.5 rounded-full text-[10px] font-bold tracking-wide">
-              পরিচালনায়ঃ মোঃ সায়মন শেখ
-            </span>
-          </div>
           <p className="text-[11px] font-bold text-[#c52222]">
             পাইকারী ও খুচরা বিক্রয় কেন্দ্র
           </p>
           <p className="text-[11px] font-bold text-[#1a56b0]">
             সততা ও সেবাই আমাদের মূল লক্ষ্য
           </p>
-          <div className="pt-0.5">
-            <span className="inline-block bg-[#1a365d] text-white px-5 py-0.5 rounded text-[10px] font-semibold">
-              চৌধুরী নিউ সুপার মার্কেট ...., বঙ্গবন্ধু সড়ক, গোপালগঞ্জ।
-            </span>
-          </div>
+          {settings.address?.trim() && (
+            <div className="pt-0.5">
+              <span className="inline-block bg-[#1a365d] text-white px-5 py-0.5 rounded text-[10px] font-semibold">
+                {settings.address.trim()}
+              </span>
+            </div>
+          )}
         </div>
       </div>
 

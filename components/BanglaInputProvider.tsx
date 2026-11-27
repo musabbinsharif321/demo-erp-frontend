@@ -85,6 +85,16 @@ export function BanglaInputProvider({ children }: { children: React.ReactNode })
       if ((e.ctrlKey && (e.key === 'm' || e.key === 'M')) || e.key === 'F12') {
         e.preventDefault();
         toggleTypingMode();
+        return;
+      }
+
+      // Insert multiplication sign '×' with Alt+X, or literal 'x' with Alt+Shift+X
+      if (e.altKey && !e.ctrlKey && (e.key === 'x' || e.key === 'X')) {
+        const target = e.target as HTMLInputElement | HTMLTextAreaElement;
+        if (target && (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) {
+          e.preventDefault();
+          insertTextAtCursor(target, e.shiftKey ? 'x' : '×');
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
